@@ -2,21 +2,21 @@
   "schema": "day16-codex-v1",
   "group_id": "2A202603113",
   "track": "B",
-  "status": "partial",
+  "status": "completed",
   "protocol": {
-    "pool": "",
+    "pool": "coco-val2017-5000-v1",
     "evaluation_unit": "image",
     "baseline": {
-      "name": "",
+      "name": "Metadata COCO: ảnh có >=1 người và >=1 phương tiện, xếp theo tổng số đối tượng giảm dần",
       "seed": null
     },
     "proposed": {
-      "name": "",
+      "name": "Cùng bộ lọc metadata + xếp hạng theo điểm đêm = 0.7*CLIP ViT-B/32 zero-shot + 0.3*độ tối ảnh",
       "seed": null
     },
-    "split_rule": "",
-    "verification_rule": "",
-    "k": null,
-    "scenario": ""
+    "split_rule": "Chốt kho 5.000 ảnh COCO val2017 trước khi tìm; loại ảnh không có giấy phép; hai cách dùng cùng bộ ứng viên và cùng K; prompt và trọng số chốt trước, không chỉnh sau khi chấm.",
+    "verification_rule": "Chấm mù từng ảnh (trộn hai danh sách, ẩn tên cách). Ảnh đúng khi đạt cả 5 tiêu chí: thoi_diem - ban đêm, trời tối, thấy đèn đường/đèn xe/biển hiệu sáng (hoàng hôn hoặc ảnh ngày bị thiếu sáng là không đạt) | boi_canh - ngoài trời, đường phố/khu đô thị | nguoi_di_bo - có ít nhất 1 người đi bộ/đứng trên vỉa hè hoặc lòng đường, không tính người ngồi trong xe | phuong_tien - có ít nhất 1 phương tiện trên đường | dong - nhìn rõ tổng cộng >= 3 người và/hoặc phương tiện. Thời tiết (khô/mưa/sương mù/tuyết/không rõ) chỉ ghi nhận, không dùng để loại.",
+    "k": 20,
+    "scenario": "Phố đông về đêm: đường phố ngoài trời vào ban đêm, có người đi bộ và phương tiện giao thông."
   }
 }
