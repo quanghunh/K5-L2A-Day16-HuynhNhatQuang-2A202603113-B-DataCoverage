@@ -120,7 +120,7 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
   7. Ô 7: chấm mù.
   8. Ô 8A: xuất `selected.csv`, `data_manifest.csv`.
   9. Ô 8B: precision@K và phân tích lỗi.
-- **Bước chạy lại khi demo:** chạy ô 8B để tính lại precision@K từ `work/review_detail.csv`; kết quả trùng với bảng bên dưới.
+
 
 ### Đối chứng và kết quả
 
@@ -164,20 +164,11 @@ Kết quả ví dụ: precision@2 của đối chứng là **1/2 (50%)** và c�
 - Trọng số 0,7/0,3 chưa được kiểm trên tập dev riêng.
 - Mỗi ảnh chỉ có một người chấm.
 
-**Bước tiếp theo:**
-1. Thêm thành phần độ đông vào điểm, ví dụ score = điểm đêm × min(số người + phương tiện, 10)/10. Nhãn COCO đã có sẵn số đối tượng, nên cách kết hợp này dự kiến sửa phần lớn lỗi ở top 5.
-2. Thêm prompt phân biệt "dusk / dark indoor" để giảm nhầm ảnh không phải ban đêm.
-3. Chọn trọng số trên một tập dev riêng.
-4. Thử trên BDD100K, bộ này có nhãn thời điểm trong ngày để đối chiếu tự động.
-5. Cho người thứ hai chấm lại một phần mẫu để đo độ đồng thuận.
-
 ### Demo và đóng góp
 
 | Thành viên | Phần việc |
 |---|---|
-| Huỳnh Nhật Quang | Triển khai notebook ((baseline và CLIP), kiểm quyền |
+| Huỳnh Nhật Quang | Triển khai notebook (baseline và CLIP), kiểm quyền |
 | Võ Khắc Xuân Nguyên | Chọn tài liệu, Tải dữ liệu, luật chấm |
 | Nguyễn Xuân Khánh | chấm thủ công, phân tích lỗi |
-| Trương Thành Đức | Xuất minh chứng,viết báo cáo |
-
-**Demo:** chạy ô 8B ra bảng precision@K, mở `selected.csv` để đối chiếu hạng và kết quả. Giải thích ca sai `img-000000255749`: proposed xếp hạng 1 vì ảnh tối và đúng cảnh phố đêm, nhưng chỉ có vài người và xe, nên trượt tiêu chí "đông". Điều này cho thấy điểm xếp hạng cần thêm thành phần độ đông.
+| Trương Thành Đức | Xuất minh chứng, viết báo cáo |
